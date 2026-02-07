@@ -1,0 +1,202 @@
+:root{
+  --glass: rgba(255,255,255,.08);
+  --glass2: rgba(255,255,255,.12);
+  --stroke: rgba(255,255,255,.14);
+  --textSoft: rgba(255,255,255,.75);
+}
+
+/* Fondo base */
+body.bg-app{
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 10%, #1b2a55, #0b1220 55%, #070b14);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Overlay que cambia según clima */
+.bg-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 700ms ease, filter 700ms ease;
+  filter: blur(0px);
+}
+
+/* ===== FONDOS DINÁMICOS ===== */
+.bg-clear-day{
+  background: radial-gradient(circle at 20% 20%, #4facfe, #00f2fe 55%, #0b1220);
+}
+.bg-clear-night{
+  background: radial-gradient(circle at 20% 20%, #0b2b52, #070b14 60%, #000);
+}
+
+.bg-clouds{
+  background: radial-gradient(circle at 20% 20%, #4b5563, #111827 60%, #070b14);
+}
+
+.bg-rain{
+  background: radial-gradient(circle at 20% 20%, #334155, #0b1220 55%, #070b14);
+}
+
+.bg-thunder{
+  background: radial-gradient(circle at 20% 20%, #312e81, #0b1220 55%, #070b14);
+}
+
+.bg-snow{
+  background: radial-gradient(circle at 20% 20%, #dbeafe, #0b1220 55%, #070b14);
+}
+
+.bg-mist{
+  background: radial-gradient(circle at 20% 20%, #94a3b8, #0b1220 55%, #070b14);
+}
+
+/* Mostrar overlay */
+.bg-overlay.active{
+  opacity: 1;
+}
+
+/* ===== UI ===== */
+.app-title{
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.glass-card{
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+
+.mini-card{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+}
+
+.mini-title{
+  font-size: .85rem;
+  color: var(--textSoft);
+  margin-bottom: .25rem;
+}
+
+.mini-value{
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.temp-big{
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.weather-icon{
+  width: 72px;
+  height: 72px;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.btn-glass{
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  color: white;
+  border-radius: 14px;
+}
+.btn-glass:hover{
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.20);
+  color: white;
+}
+
+.bg-glass{
+  background: rgba(255,255,255,.08) !important;
+}
+
+/* ===== FIX input invisible ===== */
+#cityInput{
+  background: rgba(255,255,255,.08) !important;
+  color: #fff !important;
+  caret-color: #fff !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+}
+#cityInput:focus{
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+  border-color: rgba(13,110,253,.7) !important;
+  box-shadow: 0 0 0 .25rem rgba(13,110,253,.25) !important;
+}
+#cityInput::placeholder{
+  color: rgba(255,255,255,.55) !important;
+}
+
+.input-group-text.bg-glass{
+  background: rgba(255,255,255,.08) !important;
+  color: white !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+}
+
+/* Loader */
+.loader-wrap{
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+}
+
+/* Animaciones */
+.animate-fade{
+  animation: fadeUp .55s ease both;
+}
+@keyframes fadeUp{
+  from{
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Forecast cards */
+.forecast-card{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 18px;
+  padding: 14px;
+  transition: transform .2s ease, background .2s ease;
+}
+.forecast-card:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.10);
+}
+
+.forecast-day{
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.forecast-temp{
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+/* Chart canvas */
+#tempChart{
+  width: 100% !important;
+}
+
+/* ============================================================
+   ✅ NOTIFICACIONES (BOTÓN ACTIVO)
+============================================================ */
+.btn-glass.active{
+  background: rgba(13,110,253,.22) !important;
+  border-color: rgba(13,110,253,.65) !important;
+}
